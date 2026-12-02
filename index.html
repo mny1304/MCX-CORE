@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MCX CORE // Matin Creator Xperience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;700&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- پس‌زمینه زنده شبکه عصبی -->
+  <canvas id="neural-canvas"></canvas>
+  <div class="ambient-glow glow-blue"></div>
+  <div class="ambient-glow glow-purple"></div>
+
+  <!-- نوار فرمان بالا -->
+  <header class="top-bar glass">
+    <div class="brand">
+      <span class="pulse-dot"></span>
+      <span class="logo-text">MCX <span class="badge">CORE v1.0</span></span>
+    </div>
+
+    <div class="controls">
+      <!-- دکمه تغییر زبان آنی -->
+      <button id="lang-toggle" class="icon-btn" title="Switch Language">
+        <span id="lang-label">FA</span>
+      </button>
+
+      <!-- دکمه منوی ۹ نقطه‌ای اکوسیستم -->
+      <button id="eco-toggle" class="icon-btn grid-btn" title="MCX Ecosystem">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="5" cy="5" r="2.2"/><circle cx="12" cy="5" r="2.2"/><circle cx="19" cy="5" r="2.2"/>
+          <circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/>
+          <circle cx="5" cy="19" r="2.2"/><circle cx="12" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- پاپ‌آپ سوئیچر اکوسیستم چهارگانه -->
+  <div id="eco-menu" class="eco-dropdown glass hidden">
+    <div class="eco-header" data-i18n="eco_title">MCX QUAD-CORE ECOSYSTEM</div>
+    <div class="eco-list">
+      <a href="#" class="eco-item active">
+        <div class="eco-info">
+          <strong>MCX CORE</strong>
+          <span data-i18n="eco_core_desc">Identity & Live Telemetry</span>
+        </div>
+        <span class="status online">ONLINE</span>
+      </a>
+      <a href="#portal-section" class="eco-item">
+        <div class="eco-info">
+          <strong>MCX OMNI-HUB</strong>
+          <span data-i18n="eco_hub_desc">Infinite AI Models & Social PWA</span>
+        </div>
+        <span class="status building">NEXT</span>
+      </a>
+      <a href="#portal-section" class="eco-item">
+        <div class="eco-info">
+          <strong>MCX LABS</strong>
+          <span data-i18n="eco_labs_desc">Model Arena & Tech Radar</span>
+        </div>
+        <span class="status building">QUEUED</span>
+      </a>
+      <a href="#portal-section" class="eco-item">
+        <div class="eco-info">
+          <strong>MCX VORTEX</strong>
+          <span data-i18n="eco_vortex_desc">Interactive & Generative Playground</span>
+        </div>
+        <span class="status building">QUEUED</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- محتوای اصلی -->
+  <main class="container">
+    <!-- بخش اول: معرفی و مانیفست -->
+    <section class="hero">
+      <div class="sys-tag" data-i18n="sys_tag">ARCHITECT CODE: M.N.Y. 1304 // SYSTEM ACTIVE</div>
+      <h1 class="glitch-title">MATIN CREATOR<br><span class="gradient-text">XPERIENCE</span></h1>
+      <p class="subtitle" data-i18n="hero_subtitle">
+        Building an infinite, zero-token AI ecosystem in public. Until the world notices.
+      </p>
+
+      <!-- لینک‌های شبکه اجتماعی -->
+      <div class="social-dock">
+        <a href="https://x.com" target="_blank" class="social-pill">X / Twitter</a>
+        <a href="https://youtube.com" target="_blank" class="social-pill">YouTube</a>
+        <a href="https://t.me" target="_blank" class="social-pill">Telegram</a>
+        <a href="https://instagram.com" target="_blank" class="social-pill">Instagram</a>
+      </div>
+    </section>
+
+    <!-- بخش دوم: مانیتور زنده چالش ۳۶۵ روزه -->
+    <section class="card glass telemetry-card">
+      <div class="card-header">
+        <span class="card-title" data-i18n="telemetry_title">365-DAY BUILD IN PUBLIC // TELEMETRY</span>
+        <span class="day-counter" id="day-counter">DAY 002 / 365</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width: 1.5%;"></div>
+      </div>
+      <div class="build-log" id="build-log">
+        <!-- توسط app.js پر می‌شود -->
+      </div>
+    </section>
+
+    <!-- بخش سوم: استودیو صوتی اختصاصی MCX -->
+    <section class="card glass audio-card">
+      <div class="card-header">
+        <span class="card-title" data-i18n="audio_title">MCX ORIGINAL SOUND ENGINE</span>
+        <span class="freq-tag">WEB AUDIO API</span>
+      </div>
+
+      <canvas id="audio-visualizer"></canvas>
+
+      <div class="player-controls">
+        <div class="track-selector">
+          <button class="track-btn active" data-track="0" data-i18n="track_1">01. Grid Ignition (Theme)</button>
+          <button class="track-btn" data-track="1" data-i18n="track_2">02. Infinite Cycle (Anthem)</button>
+        </div>
+        <div class="playback-actions">
+          <button id="play-pause-btn" class="primary-btn" data-i18n="btn_play">▶ PLAY SYNTH</button>
+          <button id="lyrics-toggle-btn" class="secondary-btn" data-i18n="btn_lyrics">LYRICS</button>
+        </div>
+      </div>
+
+      <!-- باکس نمایش متن ترانه‌های اختصاصی -->
+      <div id="lyrics-box" class="lyrics-box hidden">
+        <pre id="lyrics-content"></pre>
+      </div>
+    </section>
+
+    <!-- بخش چهارم: دروازه‌های اکوسیستم چهارگانه -->
+    <section id="portal-section" class="portal-grid">
+      <div class="portal-card glass">
+        <div class="portal-num">01</div>
+        <h3>MCX CORE</h3>
+        <p data-i18n="card_core">Central command hub, live 365-day telemetry, brand manifesto, and original audio engine.</p>
+        <span class="portal-badge active-badge" data-i18n="status_live">● LIVE SYSTEM</span>
+      </div>
+
+      <div class="portal-card glass">
+        <div class="portal-num">02</div>
+        <h3>MCX OMNI-HUB</h3>
+        <p data-i18n="card_hub">Zero-token multi-model AI workspace, prompt library, social scroll feed, and installable PWA.</p>
+        <span class="portal-badge" data-i18n="status_dev">◌ PHASE 04</span>
+      </div>
+
+      <div class="portal-card glass">
+        <div class="portal-num">03</div>
+        <h3>MCX LABS</h3>
+        <p data-i18n="card_labs">Side-by-side AI model arena, live code sandbox, and real-time global tech radar.</p>
+        <span class="portal-badge" data-i18n="status_dev">◌ PHASE 03</span>
+      </div>
+
+      <div class="portal-card glass">
+        <div class="portal-num">04</div>
+        <h3>MCX VORTEX</h3>
+        <p data-i18n="card_vortex">Interactive WebGL/Canvas physics, daily mystery drops, and futuristic worldbuilding lore.</p>
+        <span class="portal-badge" data-i18n="status_dev">◌ PHASE 02</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>MCX ECOSYSTEM // ENGINEERED BY MATIN (M.N.Y. 1304)</span>
+  </footer>
+
+  <script src="lang.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
