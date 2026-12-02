@@ -1,4 +1,6 @@
-here:root {
+here::root {
+  color-scheme: dark;
+  /* بقیه متغیرها... */
   --bg-dark: #000000;
   --neon-blue: #00C8FF;
   --neon-purple: #6A00FF;
