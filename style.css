@@ -262,6 +262,10 @@ body {
 }
 
 .gradient-text {
+  color: #00C8FF;
+  background: linear-gradient(90deg, #00C8FF, #6A00FF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent; 
   background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
